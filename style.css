@@ -161,3 +161,83 @@ img{display:block;max-width:100%}
     transition: none;
   }
 }
+
+/* =================================
+   ANIMAÇÕES DE ENTRADA
+================================= */
+
+.reveal {
+  opacity: 0;
+  filter: blur(8px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity, filter;
+}
+
+/* Vindo da esquerda */
+
+.reveal-left {
+  transform: translateX(-110px) scale(0.88);
+}
+
+/* Vindo da direita */
+
+.reveal-right {
+  transform: translateX(110px) scale(0.88);
+}
+
+/* Vindo de cima */
+
+.reveal-top {
+  transform: translateY(-90px) scale(0.9);
+}
+
+/* Vindo de baixo */
+
+.reveal-bottom {
+  transform: translateY(90px) scale(0.9);
+}
+
+/* Elemento totalmente visível */
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Animação mais suave em telas pequenas */
+
+@media (max-width: 600px) {
+  .reveal-left {
+    transform: translateX(-55px) scale(0.92);
+  }
+
+  .reveal-right {
+    transform: translateX(55px) scale(0.92);
+  }
+
+  .reveal-top {
+    transform: translateY(-55px) scale(0.92);
+  }
+
+  .reveal-bottom {
+    transform: translateY(55px) scale(0.92);
+  }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
