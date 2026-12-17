@@ -101,44 +101,80 @@ if (contactForm) {
   });
 }
 
-// ANIMAÇÕES AO DESCER A PÁGINA
+/* =================================
+   ANIMAÇÕES AO ROLAR A PÁGINA
+================================= */
 
-const elementosAnimados = document.querySelectorAll(`
-  .hero-content,
-  .section-heading,
-  .benefit,
-  .modality-card,
-  .plan-card,
-  .schedule-box,
-  .structure-item,
-  .contact-content,
-  .contact-info,
-  .page-header,
-  .page-card,
-  .gallery-item,
-  .form-card
-`);
+// Selecionar os elementos que receberão animações
 
-const observador = new IntersectionObserver((entradas) => {
-  entradas.forEach((entrada) => {
-    if (entrada.isIntersecting) {
-      entrada.target.classList.add("reveal-visible");
-    } else {
-      entrada.target.classList.remove("reveal-visible");
-    }
-  });
-}, {
-  threshold: 0.15
-});
+const elementosAnimados = new Set([
+  ...document.querySelectorAll(
+    "main section .container > *:not([class*='grid'])"
+  ),
 
-elementosAnimados.forEach((elemento, index) => {
-  elemento.classList.add("reveal");
+  ...document.querySelectorAll(
+    "main section [class*='grid'] > *"
+  ),
 
-  // Pequeno atraso entre os elementos
+  ...document.querySelectorAll(
+    "main section article, main section img, main section form"
+  )
+]);
+
+// Transformar o conjunto em uma lista
+
+const listaAnimacoes = [...elementosAnimados];
+
+// Direções das animações
+
+const direcoes = [
+  "reveal-left",
+  "reveal-right",
+  "reveal-top",
+  "reveal-bottom"
+];
+
+// Observar quando os elementos aparecem na tela
+
+const observador = new IntersectionObserver(
+  (entradas) => {
+
+    entradas.forEach((entrada) => {
+
+      if (entrada.isIntersecting) {
+
+        entrada.target.classList.add("reveal-visible");
+
+      } else {
+
+        entrada.target.classList.remove("reveal-visible");
+
+      }
+
+    });
+
+  },
+  {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  }
+);
+
+// Aplicar animações nos elementos
+
+listaAnimacoes.forEach((elemento, index) => {
+
+  const direcao = direcoes[index % direcoes.length];
+
+  elemento.classList.add("reveal", direcao);
+
+  // Criar pequenos atrasos entre os elementos
+
   elemento.style.setProperty(
     "--reveal-delay",
-    `${(index % 4) * 100}ms`
+    `${(index % 4) * 120}ms`
   );
 
   observador.observe(elemento);
+
 });
